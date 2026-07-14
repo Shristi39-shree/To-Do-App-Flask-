@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block title %}
+My Tasks
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <div class="dashboard-header">
+        <div>
+            <h1><i class="fa-solid fa-list-check"></i> My Tasks</h1>
+            <p>Stay productive. Stay organized.</p>
+        </div>
+    </div>
+
+    <div class="task-card">
+
+        <form action="{{ url_for('tasks.add_task') }}" method="POST" class="task-form">
+
+            <div class="task-input">
+
+                <i class="fa-solid fa-pen"></i>
+
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="Enter a new task..."
+                    required>
+
+            </div>
+
+            <button class="btn">
+
+                <i class="fa-solid fa-plus"></i>
+
+                Add Task
+
+            </button>
+
+        </form>
+
+    </div>
+
+    {% if tasks %}
+
+    <div class="actions">
+
+        <form action="{{ url_for('tasks.clear_tasks') }}" method="POST">
+
+            <button class="btn danger">
+
+                <i class="fa-solid fa-trash"></i>
+
+                Clear All
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="table-card">
+
+        <table class="task-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>#</th>
+
+                    <th>Task</th>
+
+                    <th>Status</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for task in tasks %}
+
+            <tr>
+
+                <td>{{ loop.index }}</td>
+
+                <td class="task-name">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    {{ task.title }}
+
+                </td>
+
+                <td>
+
+                    {% if task.status == "Pending" %}
+
+                    <span class="badge pending">
+
+                        <i class="fa-solid fa-clock"></i>
+
+                        Pending
+
+                    </span>
+
+                    {% elif task.status == "Working" %}
+
+                    <span class="badge working">
+
+                        <i class="fa-solid fa-spinner"></i>
+
+                        Working
+
+                    </span>
+
+                    {% else %}
+
+                    <span class="badge done">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Done
+
+                    </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    <form action="{{ url_for('tasks.toggle_status', task_id=task.id) }}"
+                          method="POST">
+
+                        <button class="btn-small">
+
+                            <i class="fa-solid fa-repeat"></i>
+
+                            Next
+
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <i class="fa-solid fa-clipboard-list"></i>
+
+        <h2>No Tasks Yet</h2>
+
+        <p>Add your first task to get started.</p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
